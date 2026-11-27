@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
-import { projects, projectIds as ids } from '../src/content.js';
+import { projects, projectIds as ids } from '../src/projects.js';
 import sharp from 'sharp';
 const output = join(import.meta.dirname, '../dist');
 assert.equal(new Set(projects.map(project => ids[project.slug])).size, projects.length, 'Project routes are unique');

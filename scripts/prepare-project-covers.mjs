@@ -1,7 +1,7 @@
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
-import { projects } from '../src/content.js';
+import { projects } from '../src/projects.js';
 
 // Generated/edited PNG masters are kept locally; original captures stay in galleries.
 const adapted = new Set(['moru', 'orbit', 'slidelink', 'la-belle-maison-mobile', 'wesecure', 'mysoil', 'rihla', 'feedia', 'smart-eco-home', 'driver-drowsiness']);

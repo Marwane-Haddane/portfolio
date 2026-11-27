@@ -1,7 +1,8 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { createServer } from 'vite';
-import { credentials, profile, projects, projectIds as ids } from '../src/content.js';
+import { credentials, profile } from '../src/content.js';
+import { projects, projectIds as ids } from '../src/projects.js';
 
 const root = resolve(import.meta.dirname, '..');
 const output = join(root, 'dist');

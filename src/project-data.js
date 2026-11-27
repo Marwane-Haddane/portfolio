@@ -1,4 +1,4 @@
-import { projects, projectIds as ids } from './content';
+import { projects, projectIds as ids } from './projects.js';
 import { getOptimizedCloudinaryUrl } from './utils/cloudinary';
 
 export const projectsData = [
