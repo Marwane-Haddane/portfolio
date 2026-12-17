@@ -40,6 +40,14 @@ function About() {
             </ScrambledText>
           </div>
 
+          <p style={{ maxWidth: '800px', margin: '0 auto 2rem', color: 'rgba(255,255,255,0.82)', lineHeight: 1.7, textAlign: 'left' }}>
+            Many of my projects are in private GitHub repositories. If you’d like to explore, test, or contribute to one,{' '}
+            <a href="#contact" style={{ color: '#c4a7ff', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+              feel free to message me
+            </a>{' '}
+            and I’ll share the relevant details.
+          </p>
+
           <a
             href='/Marwane_Haddane_CV.pdf'
             download
