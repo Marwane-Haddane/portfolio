@@ -33,8 +33,8 @@ function About() {
               scrambleChars=".:"
               style={{ margin: 0, textAlign: 'left', lineHeight: '1.6', fontSize: '1.1rem' }}
             >
-              Fourth-year Cybersecurity and Digital Development student at ENSA Fès.<br />
-              I build security tools, AI prototypes, and web and mobile applications.<br />
+              Fourth-year cybersecurity engineering student and software developer at ENSA Fès.<br />
+              I build security tools, AI agents, and web and mobile applications, including agricultural AI for Moroccan farmers.<br />
               President of RoboGenius and Founder of GDGoC ENSAF.<br />
               Seeking an international research internship in cybersecurity or AI for Summer 2027.
             </ScrambledText>

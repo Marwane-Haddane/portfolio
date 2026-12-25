@@ -7,7 +7,7 @@ export const projectIds = { wesecure: 1, memoria: 7, vart: 9, mysoil: 10, rihla:
 export const projects = [
   {
     slug: 'fleetsense', title: 'FleetSense', category: 'AI & embedded', subtitle: 'AI decisions you can inspect.', status: 'Team hackathon prototype', year: '2026',
-    description: 'An interactive fleet dashboard with a Moroccan operations map, 3D vehicle inspection, and a live AI decision feed.',
+    description: 'An AI fleet-management prototype with a Moroccan operations map, 3D vehicle inspection, and an inspectable agent decision feed.',
     role: 'Frontend designer & developer (team project)', tags: ['React', 'TypeScript', 'deck.gl', 'Three.js'], image: 'fleetsense-inspector', cover: 'fleetsense-cover-v2',
     alt: 'FleetSense 3D truck inspector with a water-pump incident and agent evidence', caption: 'Actual prototype screenshot. Vehicle incidents, telemetry, and costs are simulated.',
     gallery: ['fleetsense-map', 'fleetsense-fuel'], galleryAlt: ['FleetSense operations map and live audit-feed interface', 'FleetSense exploded vehicle inspection with the fuel-analysis drawer'],
@@ -19,7 +19,7 @@ export const projects = [
   },
   {
     slug: 'feedia', title: 'Feedia / HackAI', category: 'AI & embedded', subtitle: 'Agricultural knowledge, in local languages.', status: 'RAG & voice prototype', year: '2025–2026',
-    description: 'A livestock assistant using document retrieval and voice interaction in English, Moroccan Darija, and Tamazight.',
+    description: 'An agricultural AI assistant for Moroccan livestock that uses document retrieval and voice interaction in English, Darija, and Tamazight.',
     role: 'Full-stack & AI integration', tags: ['FastAPI', 'LangChain', 'ChromaDB', 'React'], image: 'feedia-home', cover: 'feedia-cover-v2',
     alt: 'Landscape presentation of Feedia’s green livestock-assistant homepage', caption: 'Landscape cover adapted from the project UI. Original interface and report captures in the gallery.',
     gallery: ['feedia-plan', 'feedia-voice'], galleryAlt: ['Feedia prototype feeding-program interface', 'Feedia voice-assistant interface'],
@@ -54,7 +54,7 @@ export const projects = [
   },
   {
     slug: 'moru', title: 'Moru', category: 'AI & embedded', subtitle: 'A companion for browser work.', status: 'Desktop prototype', year: '2026',
-    description: 'A Windows AI companion combining supervised browser tasks, collaborating agents, and a character that reflects task progress.',
+    description: 'A Windows AI agent companion for supervised browser tasks, collaborating agents, and visible task progress.',
     role: 'Desktop & AI integration', tags: ['Electron', 'Node.js', 'Playwright', 'LLMs'], image: 'moru-desktop', cover: 'moru-cover-v2', imageFit: 'contain',
     alt: 'Landscape presentation of the Moru design reference with companion, chat, and collaborator tree', caption: 'Landscape presentation adapted from the supplied design reference. Demonstration provider; live model workflows remain under verification.',
     gallery: ['moru-waiting'], galleryFit: 'contain', galleryAlt: ['Moru waiting-state design reference with a collaborator question and user controls'],
@@ -98,7 +98,7 @@ export const projects = [
   },
   {
     slug: 'wesecure', legacyId: 1, title: 'WeSecure', category: 'Cybersecurity', subtitle: 'Security workflows, connected.', status: 'Working prototype', year: '2026',
-    description: 'A Flask platform that brings web security checks, AI-assisted phishing classification, and cryptography tools into one workflow.',
+    description: 'A Flask cybersecurity platform for web security checks, AI-assisted phishing email classification, and cryptography workflows.',
     role: 'Creator & full-stack developer', tags: ['Python', 'Flask', 'n8n', 'LLaMA'], image: 'wesecure', cover: 'wesecure-cover-v2', alt: 'Landscape presentation of WeSecure’s crypto, scan, and email-classifier tools', caption: 'Landscape presentation adapted from the project screenshot. Original capture in the gallery.',
     github: 'https://github.com/Marwane-Haddane/WeSecure',
     problem: 'Security checks often involve disconnected tools. I wanted one interface for exploring web scanning, email triage, and cryptographic operations.',
@@ -130,7 +130,7 @@ export const projects = [
   },
   {
     slug: 'mysoil', title: 'MySoil / Turbati', category: 'Web & mobile', subtitle: 'Agriculture, in the farmer’s language.', status: 'Mobile prototype', year: '2026',
-    description: 'A Flutter app exploring parcel mapping, agricultural data, and an assistant designed for Moroccan Darija.',
+    description: 'A multilingual agricultural app for Moroccan farmers, with parcel mapping, farm data, and an AI assistant designed for Darija.',
     role: 'Mobile developer & system designer', tags: ['Flutter', 'Riverpod', 'Maps', 'LLMs'], image: 'mysoil-dashboard', cover: 'mysoil-cover-v2', imageFit: 'contain', alt: 'Landscape adaptation of MySoil’s farm dashboard with weather and parcel overview', caption: 'Landscape presentation adapted from the Android dashboard. Original app screens in the gallery.',
     gallery: ['mysoil-map', 'mysoil-market'], galleryFit: 'contain',
     galleryAlt: ['Original MySoil satellite parcel map screenshot', 'Original MySoil agricultural marketplace screenshot'],
