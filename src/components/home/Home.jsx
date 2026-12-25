@@ -61,7 +61,7 @@ function Home() {
               <div className="hov">
                 <ProfileCard
                   name="Marwane Haddane"
-                  title="Cyber Sec Engineer"
+                  title="Cybersecurity Student"
                   handle="Marwane-Haddane"
                   status="Online"
                   contactText="Contact Me"

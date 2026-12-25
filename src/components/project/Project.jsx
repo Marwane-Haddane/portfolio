@@ -74,7 +74,7 @@ function ProjectCard({ project, index }) {
         <div className="project-card__badge">{project.type === 'certif' ? ' Certification' : ' Project'}</div>
         <h3 className="project-card__title">{project.title}</h3>
         <p className="project-card__desc">{project.desc}</p>
-        <a className="project-card__more" href={`/project/${project.id}/`} aria-label={`Read about ${project.title}`}>more →</a>
+        <a className="project-card__more" href={`/project/${project.id}/`} aria-label={`More about ${project.title}`}>more →</a>
       </div>
     </div>
   );

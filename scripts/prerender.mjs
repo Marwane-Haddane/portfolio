@@ -10,17 +10,54 @@ const template = await readFile(join(output, 'index.html'), 'utf8');
 const server = await createServer({ root, server: { middlewareMode: true, hmr: false }, appType: 'custom' });
 const escape = value => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
-const title = 'Marwane Haddane | Cybersecurity Engineer, Software Developer & AI';
-const description = 'Marwane Haddane is a cybersecurity engineering student and software developer at ENSA Fès, building security tools, AI agents, and agricultural AI projects. Open to international research opportunities.';
-const css = (await readdir(join(output, 'assets'))).filter(file => file.endsWith('.css')).map(file => '/assets/' + file);
-const extraStyles = css.filter(file => !template.includes(file)).map(file => '<link rel="stylesheet" href="' + file + '" />').join('');
+const title = template.match(/<title>(.*?)<\/title>/)[1];
+const description = template.match(/<meta name="description" content="([^"]+)"/)[1];
+const projectTopics = {
+  wesecure: 'Cybersecurity Automation',
+  feedia: 'Livestock AI Assistant',
+  mysoil: 'Farm Mapping and Darija AI',
+  moru: 'Supervised Browser AI Agent',
+  fleetsense: 'AI for Fleet Maintenance',
+  laptab: 'Windows Desktop Utility',
+};
+const manifest = JSON.parse(await readFile(join(output, '.vite', 'manifest.json'), 'utf8'));
+const homeCss = (await readdir(join(output, 'assets')))
+  .filter(file => file.endsWith('.css'))
+  .map(file => `assets/${file}`);
+
+function routeAssets(path) {
+  if (path === '/404.html') return '';
+  const home = path === '/';
+  const entry = manifest[home ? 'src/MainPage.jsx' : 'src/components/project/ProjectDetail.jsx'];
+  const modules = new Set();
+  const styles = new Set(home ? homeCss : []);
+
+  function collect(chunk) {
+    if (modules.has(chunk.file)) return;
+    modules.add(chunk.file);
+    for (const file of chunk.css ?? []) styles.add(file);
+    for (const dependency of chunk.imports ?? []) collect(manifest[dependency]);
+  }
+
+  collect(entry);
+  const preload = [...modules].filter(file => !template.includes(`/${file}`))
+    .map(file => `<link rel="modulepreload" crossorigin href="/${file}" />`);
+  const css = [...styles].filter(file => !template.includes(`/${file}`))
+    .map(file => `<link rel="stylesheet" href="/${file}" />`);
+  return [...preload, ...css].join('');
+}
 const routes = ['/', ...projects.map(project => `/project/${ids[project.slug]}/`), '/project/5/', '/project/8/', '/404.html'];
 try {
   const { render } = await server.ssrLoadModule('/src/entry-server.jsx');
   for (const path of routes) {
     const project = projects.find(item => path === '/project/' + ids[item.slug] + '/');
     const credential = path === '/project/5/' ? credentials[1] : path === '/project/8/' ? credentials[0] : undefined;
-    const pageTitle = project ? `${project.title} | Marwane Haddane` : credential ? `${credential.title} | Marwane Haddane` : path === '/404.html' ? 'Page not found | Marwane Haddane' : title;
+    const projectTopic = projectTopics[project?.slug];
+    const pageTitle = projectTopic
+      ? `${project.title}: ${projectTopic} | Marwane Haddane`
+      : project || credential
+        ? `${(project ?? credential).title} | Marwane Haddane`
+        : path === '/404.html' ? 'Page not found | Marwane Haddane' : title;
     const pageDescription = project?.description || (credential ? `${credential.title}, earned by Marwane Haddane. View the issuing platform.` : description);
     const canonical = `${profile.site}${path}`;
     const image = project ? `${profile.site}/projects/${project.cover}-960.webp` : `${profile.site}/social-card.jpg`;
@@ -30,7 +67,7 @@ try {
     if (path === '/') graph.push({ '@type': 'ItemList', name: 'Selected projects', itemListElement: projects.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, url: `${profile.site}/project/${ids[item.slug]}/` })) });
     const head = `<link rel="canonical" href="${canonical}" /><meta name="robots" content="${path === '/404.html' ? 'noindex' : 'index, follow, max-image-preview:large'}" /><meta property="og:type" content="website" /><meta property="og:title" content="${escape(pageTitle)}" /><meta property="og:description" content="${escape(pageDescription)}" /><meta property="og:url" content="${canonical}" /><meta property="og:image" content="${image}" /><meta property="og:image:alt" content="${escape(project?.alt || 'Marwane Haddane — Cybersecurity, AI & Software')}" /><meta property="og:site_name" content="Marwane Haddane" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="${escape(pageTitle)}" /><meta name="twitter:description" content="${escape(pageDescription)}" /><meta name="twitter:image" content="${image}" />${path === '/' ? '<link rel="preload" as="image" href="/me.webp" fetchpriority="high" />' : ''}<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
     const markup = await render(path);
-    const html = template.replace(/<title>.*?<\/title>/, `<title>${escape(pageTitle)}</title>`).replace(/<meta name="description"[^>]+>/, `<meta name="description" content="${escape(pageDescription)}" />`).replace('<!--page-head-->', head + extraStyles).replace('<!--app-html-->', markup);
+    const html = template.replace(/<title>.*?<\/title>/, `<title>${escape(pageTitle)}</title>`).replace(/<meta name="description"[^>]+>/, `<meta name="description" content="${escape(pageDescription)}" />`).replace('<!--page-head-->', head + routeAssets(path)).replace('<!--app-html-->', markup);
     const destination = path === '/404.html' ? join(output, '404.html') : join(output, path.slice(1), 'index.html');
     await mkdir(resolve(destination, '..'), { recursive: true });
     await writeFile(destination, html);

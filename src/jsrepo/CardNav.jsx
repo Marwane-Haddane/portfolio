@@ -153,20 +153,13 @@ const CardNav = ({
             </a>
           </div>
 
-          <a href="#contact">
-            <button
-              type="button"
-              className="card-nav-cta-button btnnav mr-2 "
-            >
-              <div className='text'><b> Let's talk</b></div>
-              <div id="container-stars">
-              </div>
-              <div id="glow">
-                <div className="circle"></div>
-                <div className="circle"></div>
-              </div>
-
-            </button>
+          <a href="#contact" className="card-nav-cta-button btnnav mr-2">
+            <span className="text"><b>Let's talk</b></span>
+            <span id="container-stars" aria-hidden="true" />
+            <span id="glow" aria-hidden="true">
+              <span className="circle" />
+              <span className="circle" />
+            </span>
           </a>
         </div>
 

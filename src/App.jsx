@@ -2,23 +2,9 @@ import React, { Suspense } from 'react';
 import { Routes, Route, useParams } from 'react-router-dom';
 import './App.css';
 import { projectsData } from './project-data';
-import DeferredSection from './components/DeferredSection';
 
-// Above-the-fold components: loaded eagerly (Nav + Home are immediately visible)
-import Nav from './components/nav/Nav';
-import Home from './components/home/Home';
-import SocialSidebar from './components/social/SocialSidebar';
-
-// Below-the-fold components: lazy-loaded (user must scroll to see them)
-const About = React.lazy(() => import('./components/about/About'));
-const Project = React.lazy(() => import('./components/project/Project'));
-const Experience = React.lazy(() => import('./components/experience/Experience'));
-const Contact = React.lazy(() => import('./components/contact/Contact'));
+const MainPage = React.lazy(() => import('./MainPage'));
 const ProjectDetail = React.lazy(() => import('./components/project/ProjectDetail'));
-const loadAbout = () => import('./components/about/About');
-const loadProjects = () => import('./components/project/Project');
-const loadExperience = () => import('./components/experience/Experience');
-const loadContact = () => import('./components/contact/Contact');
 
 /* Minimal loading fallback — matches the dark theme */
 const SectionFallback = () => (
@@ -40,31 +26,6 @@ const SectionFallback = () => (
     <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
   </div>
 );
-
-/* ── Main portfolio page ─────────────────────────────────── */
-function MainPage({ sections }) {
-  return (
-    <>
-      <Nav />
-      <SocialSidebar />
-      <main>
-        <Home />
-        <DeferredSection html={sections?.about} load={loadAbout}>
-          <About />
-        </DeferredSection>
-        <DeferredSection html={sections?.projects} load={loadProjects}>
-          <Project />
-        </DeferredSection>
-        <DeferredSection html={sections?.experience} load={loadExperience}>
-          <Experience />
-        </DeferredSection>
-        <DeferredSection html={sections?.contact} load={loadContact}>
-          <Contact />
-        </DeferredSection>
-      </main>
-    </>
-  );
-}
 
 /* ── Project detail page wrapper ─────────────────────────── */
 function ProjectPage() {
@@ -105,7 +66,7 @@ function App({ sections }) {
   return (
     <div style={{ position: 'relative', zIndex: 1 }}>
       <Routes>
-        <Route path="/" element={<MainPage sections={sections} />} />
+        <Route path="/" element={<Suspense fallback={<SectionFallback />}><MainPage sections={sections} /></Suspense>} />
         <Route path="/project/:id" element={<ProjectPage />} />
         {/* Fallback: any unknown URL goes home */}
         <Route path="*" element={<NotFound />} />

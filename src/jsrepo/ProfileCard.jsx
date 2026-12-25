@@ -546,7 +546,6 @@ const ProfileCardComponent = ({
                     onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.4)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
                     onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.transform = 'translateY(0px)'; }}
                     type="button"
-                    aria-label={`Contact ${name || 'user'}`}
                   >
                     {contactText}
                   </button>

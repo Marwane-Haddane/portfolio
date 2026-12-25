@@ -1,6 +1,25 @@
 import { projects, projectIds as ids } from './projects.js';
 import { getOptimizedCloudinaryUrl } from './utils/cloudinary';
 
+const relatedProjects = {
+  wesecure: ['memoria', 'laptab'],
+  memoria: ['wesecure', 'moru'],
+  laptab: ['slidelink', 'orbit'],
+  slidelink: ['laptab', 'orbit'],
+  orbit: ['slidelink', 'laptab'],
+  feedia: ['mysoil', 'moru'],
+  mysoil: ['feedia'],
+  moru: ['fleetsense', 'feedia'],
+  fleetsense: ['moru', 'driver-drowsiness'],
+  'driver-drowsiness': ['fleetsense'],
+  vart: ['robogenius', 'smart-eco-home'],
+  'smart-eco-home': ['vart', 'robogenius'],
+  robogenius: ['vart', 'smart-eco-home'],
+  'la-belle-maison': ['la-belle-maison-mobile'],
+  'la-belle-maison-mobile': ['la-belle-maison'],
+};
+const titlesBySlug = new Map(projects.map(project => [project.slug, project.title]));
+
 export const projectsData = [
   ...projects.map(project => ({
     ...project, id: ids[project.slug], desc: project.description,
@@ -9,6 +28,10 @@ export const projectsData = [
     type: 'project', image: '/projects/' + project.cover + '-480.webp',
     imageSrcSet: `/projects/${project.cover}-480.webp 480w, /projects/${project.cover}-960.webp 960w`,
     coverImage: '/projects/' + project.cover + '-960.webp',
+    related: (relatedProjects[project.slug] ?? []).map(slug => ({
+      title: titlesBySlug.get(slug),
+      href: `/project/${ids[slug]}/`,
+    })),
     images: [project.image, ...(project.gallery || [])].map(image => '/projects/' + image + '-960.webp'), link: project.live || null,
   })),
 { 

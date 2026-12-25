@@ -50,8 +50,8 @@ function ProjectDetail({ project }) {
           alignItems: 'center',
           justifyContent: 'space-between',
         }}>
-          <button
-            onClick={() => window.location.assign('/#projects')}
+          <a
+            href="/#projects"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -61,6 +61,7 @@ function ProjectDetail({ project }) {
               color: '#a78bfa',
               fontSize: '0.9rem',
               fontWeight: 600,
+              textDecoration: 'none',
               cursor: 'pointer',
               transition: 'color 0.2s',
             }}
@@ -69,7 +70,7 @@ function ProjectDetail({ project }) {
           >
             <FaArrowLeft size={14} />
             Back to Portfolio
-          </button>
+          </a>
           <span style={{
             fontSize: '0.75rem',
             fontWeight: 700,
@@ -190,7 +191,7 @@ function ProjectDetail({ project }) {
         {/* Gallery */}
         {hasMultipleImages && (
           <div style={{ minWidth: 0 }}>
-            <h3 style={{
+            <h2 style={{
               fontSize: '0.8rem',
               fontWeight: 700,
               letterSpacing: '0.12em',
@@ -199,7 +200,7 @@ function ProjectDetail({ project }) {
               marginBottom: '1rem',
             }}>
               Screenshots
-            </h3>
+            </h2>
             <div
               className="detail-gallery"
               style={{
@@ -230,7 +231,7 @@ function ProjectDetail({ project }) {
                   <img
                     src={imgUrl}
                     alt={idx === 0 ? `${project.title} original screenshot` : (project.galleryAlt?.[idx - 1] || `${project.title} screenshot ${idx + 1}`)}
-                    loading="lazy"
+                    loading={project.slug === 'feedia' && idx === 0 ? 'eager' : 'lazy'}
                     style={{
                       width: 'auto',
                       height: 'auto',
@@ -277,7 +278,7 @@ function ProjectDetail({ project }) {
 
           {/* Description */}
           <div className="detail-animate detail-animate-delay-3">
-            <h3 style={{
+            <h2 style={{
               fontSize: '0.8rem',
               fontWeight: 700,
               letterSpacing: '0.12em',
@@ -286,7 +287,7 @@ function ProjectDetail({ project }) {
               marginBottom: '1rem',
             }}>
               About This {project.type === 'certif' ? 'Certification' : 'Project'}
-            </h3>
+            </h2>
             <p style={{
               fontSize: '1rem',
               lineHeight: 1.8,
@@ -299,6 +300,16 @@ function ProjectDetail({ project }) {
             }}>
               {project.longDesc || project.desc}
             </p>
+            {!!project.related?.length && (
+              <nav className="detail-related" aria-label="Related projects">
+                <h2>Related projects</h2>
+                <ul>
+                  {project.related.map(({ title, href }) => (
+                    <li key={href}><a href={href}>{title}</a></li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </div>
 
           {/* Sidebar: Resources + Contact */}
@@ -311,7 +322,7 @@ function ProjectDetail({ project }) {
               borderRadius: '16px',
               padding: '1.5rem',
             }}>
-              <h4 style={{
+              <h2 style={{
                 fontSize: '0.7rem',
                 fontWeight: 700,
                 letterSpacing: '0.12em',
@@ -322,7 +333,7 @@ function ProjectDetail({ project }) {
                 borderBottom: '1px solid rgba(124, 58, 237, 0.15)',
               }}>
                 Resources
-              </h4>
+              </h2>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                 {project.github && (
@@ -446,7 +457,7 @@ function ProjectDetail({ project }) {
               borderRadius: '16px',
               padding: '1.5rem',
             }}>
-              <h4 style={{
+              <h2 style={{
                 fontSize: '0.7rem',
                 fontWeight: 700,
                 letterSpacing: '0.12em',
@@ -457,7 +468,7 @@ function ProjectDetail({ project }) {
                 borderBottom: '1px solid rgba(124, 58, 237, 0.15)',
               }}>
                 Get In Touch
-              </h4>
+              </h2>
               <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.75rem', lineHeight: 1.6, marginBottom: '0.8rem' }}>
                 Interested in this project? Contact me directly:
               </p>

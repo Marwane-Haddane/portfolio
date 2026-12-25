@@ -6,16 +6,48 @@
       window.location.replace('https://marwane-haddane.tech' + window.location.pathname + window.location.search + window.location.hash);
     }
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NM7VSPBX"></script>
+  <!-- Keep analytics events queued while the page gets its first paint. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+
+    (() => {
+      let started = false;
+      let idleHandle;
+      const fallback = window.setTimeout(loadTagManager, 3500);
+
+      function loadTagManager() {
+        if (started) return;
+        started = true;
+        window.clearTimeout(fallback);
+        if (idleHandle !== undefined) window.cancelIdleCallback(idleHandle);
+        window.removeEventListener('load', scheduleTagManager);
+        window.removeEventListener('pointerdown', loadTagManager);
+        window.removeEventListener('keydown', loadTagManager);
+
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NM7VSPBX';
+        document.head.append(tag);
+      }
+
+      function scheduleTagManager() {
+        if (window.requestIdleCallback) {
+          idleHandle = window.requestIdleCallback(loadTagManager, { timeout: 1000 });
+        } else {
+          window.setTimeout(loadTagManager, 0);
+        }
+      }
+
+      window.addEventListener('load', scheduleTagManager, { once: true });
+      window.addEventListener('pointerdown', loadTagManager, { once: true, passive: true });
+      window.addEventListener('keydown', loadTagManager, { once: true });
+    })();
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marwane Haddane | Cybersecurity Engineer, Software Developer & AI</title>
+  <title>Marwane Haddane | Cybersecurity Engineering, Software & AI</title>
   <meta name="description" content="Marwane Haddane is a cybersecurity engineering student and software developer at ENSA Fès, building security tools, AI agents, and agricultural AI projects. Open to international research opportunities." />
   <meta name="author" content="Marwane Haddane" />
   <meta name="theme-color" content="#050209" />

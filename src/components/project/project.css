@@ -317,6 +317,32 @@
   background: rgba(124, 58, 237, 0.6);
 }
 
+.detail-related {
+  margin-top: 1.5rem;
+}
+
+.detail-related h2 {
+  color: #c4a7ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.detail-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.detail-related a {
+  color: #e2d5ff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* ─── Responsive ─── */
 @media (max-width: 768px) {
   .project-filters {
